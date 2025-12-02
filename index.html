@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Online Registration</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <h1>Online Application / Registration</h1>
+    <p>Fill in the form and submit to see your formatted application.</p>
+  </header>
+
+  <main class="container">
+    <form id="registrationForm" action="process.php" method="POST" novalidate>
+
+      <section class="card">
+        <h2>Personal Information</h2>
+        <div class="grid">
+          <div class="field">
+            <label for="firstName">First Name</label>
+            <input type="text" id="firstName" name="firstName" required />
+            <div class="error" data-for="firstName"></div>
+          </div>
+          <div class="field">
+            <label for="lastName">Last Name</label>
+            <input type="text" id="lastName" name="lastName" required />
+            <div class="error" data-for="lastName"></div>
+          </div>
+        </div>
+
+        <div class="grid">
+          <div class="field">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" required />
+            <div class="error" data-for="email"></div>
+          </div>
+          <div class="field">
+            <label for="phone">Phone</label>
+            <input type="tel" id="phone" name="phone" placeholder="e.g., +1 555 123 4567" required />
+            <div class="error" data-for="phone"></div>
+          </div>
+        </div>
+
+        <div class="grid">
+          <div class="field">
+            <label for="dob">Date of Birth</label>
+            <input type="date" id="dob" name="dob" required />
+            <div class="error" data-for="dob"></div>
+          </div>
+          <div class="field">
+            <label for="gender">Gender</label>
+            <select id="gender" name="gender" required>
+              <option value="">Select</option>
+              <option>Female</option>
+              <option>Male</option>
+              <option>Non-binary</option>
+              <option>Prefer not to say</option>
+            </select>
+            <div class="error" data-for="gender"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Address</h2>
+        <div class="field">
+          <label for="address">Street Address</label>
+          <input type="text" id="address" name="address" required />
+          <div class="error" data-for="address"></div>
+        </div>
+        <div class="grid">
+          <div class="field">
+            <label for="city">City</label>
+            <input type="text" id="city" name="city" required />
+            <div class="error" data-for="city"></div>
+          </div>
+          <div class="field">
+            <label for="state">State</label>
+            <input type="text" id="state" name="state" required />
+            <div class="error" data-for="state"></div>
+          </div>
+          <div class="field">
+            <label for="zip">ZIP / PIN</label>
+            <input type="text" id="zip" name="zip" required />
+            <div class="error" data-for="zip"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Program Details</h2>
+        <div class="grid">
+          <div class="field">
+            <label for="program">Program Applying For</label>
+            <select id="program" name="program" required>
+              <option value="">Select a program</option>
+              <option>Computer Science</option>
+              <option>Information Technology</option>
+              <option>Electronics</option>
+              <option>Mechanical</option>
+              <option>Civil</option>
+            </select>
+            <div class="error" data-for="program"></div>
+          </div>
+          <div class="field">
+            <label for="intake">Preferred Intake</label>
+            <select id="intake" name="intake" required>
+              <option value="">Select intake</option>
+              <option>Spring</option>
+              <option>Summer</option>
+              <option>Fall</option>
+            </select>
+            <div class="error" data-for="intake"></div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Skills</label>
+          <div class="chips">
+            <label><input type="checkbox" name="skills[]" value="HTML" /> HTML</label>
+            <label><input type="checkbox" name="skills[]" value="CSS" /> CSS</label>
+            <label><input type="checkbox" name="skills[]" value="JavaScript" /> JavaScript</label>
+            <label><input type="checkbox" name="skills[]" value="jQuery" /> jQuery</label>
+            <label><input type="checkbox" name="skills[]" value="PHP" /> PHP</label>
+            <label><input type="checkbox" name="skills[]" value="Python" /> Python</label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="about">About You</label>
+          <textarea id="about" name="about" rows="4" placeholder="Tell us a bit about yourself"></textarea>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="field checkbox">
+          <label>
+            <input type="checkbox" id="agree" name="agree" required />
+            I confirm the information provided is accurate.
+          </label>
+          <div class="error" data-for="agree"></div>
+        </div>
+        <div class="actions">
+          <button type="submit" class="btn primary">Submit Application</button>
+          <button type="reset" class="btn">Reset</button>
+        </div>
+      </section>
+    </form>
+  </main>
+
+  <footer class="site-footer">
+    <small>© 2025 Registration Portal</small>
+  </footer>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRZ6CkM04z+VFS25aC5VZC2NfEw3G5C5Rk=" crossorigin="anonymous"></script>
+  <script src="assets/script.js"></script>
+</body>
+</html>
